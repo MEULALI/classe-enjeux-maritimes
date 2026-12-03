@@ -1,1 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1b6ca8">
+  <title>Classe à Enjeux Maritimes | École Internationale de Carthage</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --mer: #155f91;
+      --mer-clair: #3aa5d8;
+      --sable: #f6efe4;
+      --soleil: #f2a541;
+      --terre: #c9523f;
+      --texte: #233447;
+      --blanc: #fff;
+      --ombre: 0 12px 32px rgba(35, 52, 71, .12);
+      --largeur: 1120px;
+    }
 
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--texte);
+      background: var(--sable);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.65;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(42px, 7vw, 82px) 20px clamp(48px, 7vw, 76px);
+      color: var(--blanc);
+      text-align: center;
+      background: linear-gradient(145deg, #155f91 0%, var(--mer-clair) 68%, #65b7d8 100%);
+    }
+    .logo-titre {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(18px, 4vw, 38px);
+      width: min(100%, 900px);
+      margin: 0 auto;
+    }
+    .logo-titre > img {
+      display: block;
+      width: clamp(76px, 13vw, 124px);
+      height: clamp(76px, 13vw, 124px);
+      flex: 0 0 auto;
+      object-fit: contain;
+      padding: 9px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      letter-spacing: .045em;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+    .hero h2 {
+      margin: 12px 0 4px;
+      color: rgba(255,255,255,.94);
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .hero p { margin: 8px 0 0; font-size: 1rem; opacity: .92; }
+    .vague { display: block; width: 100%; height: 42px; margin-top: -1px; }
+
+    .logos {
+      display: flex;
+      justify-content: center;
+      padding: 18px 20px;
+      background: var(--blanc);
+      box-shadow: 0 4px 14px rgba(35,52,71,.07);
+    }
+    .logo-etab { display: flex; align-items: center; gap: 12px; }
+    .logo-etab svg { width: 42px; height: 42px; flex: 0 0 auto; }
+    .logo-etab .nom { color: var(--texte); font-size: .9rem; font-weight: 700; }
+    .logo-etab .nom small { display: block; color: #667788; font-weight: 500; }
+
+    nav {
+      position: sticky;
+      z-index: 50;
+      top: 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 10px max(12px, calc((100% - var(--largeur)) / 2));
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 4px 14px rgba(35,52,71,.1);
+      backdrop-filter: blur(12px);
+    }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 8px 15px;
+      border-radius: 24px;
+      color: var(--texte);
+      font-size: .94rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color .2s ease, color .2s ease, transform .2s ease;
+    }
+    nav a:hover, nav a:focus-visible, nav a.active {
+      color: var(--blanc);
+      background: var(--mer);
+    }
+    nav a:hover { transform: translateY(-1px); }
+    a:focus-visible { outline: 3px solid var(--soleil); outline-offset: 3px; }
+
+    main { width: min(100% - 40px, var(--largeur)); margin: 0 auto; padding: clamp(38px, 6vw, 70px) 0; }
+    section { margin-bottom: 38px; scroll-margin-top: 90px; }
+    main section > h2 {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      color: var(--mer);
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      line-height: 1.25;
+    }
+    main section > h2::after {
+      height: 2px;
+      flex: 1;
+      content: "";
+      background: linear-gradient(90deg, var(--soleil), transparent);
+    }
+    .intro {
+      margin: 0;
+      padding: clamp(22px, 4vw, 38px);
+      border: 1px solid rgba(21,95,145,.08);
+      border-left: 5px solid var(--soleil);
+      border-radius: 14px;
+      background: var(--blanc);
+      box-shadow: var(--ombre);
+      font-size: clamp(1rem, 1.5vw, 1.1rem);
+      text-align: left;
+    }
+    .intro p + p { margin-top: 1em; }
+
+    .vague-bas { display: block; width: 100%; height: 48px; margin-bottom: -1px; }
+    footer {
+      padding: 22px 20px 28px;
+      color: var(--blanc);
+      background: var(--texte);
+      text-align: center;
+      font-size: .92rem;
+    }
+    footer p { margin: 3px 0; }
+    footer p + p { color: rgba(255,255,255,.72); }
+
+    .lightbox-modal {
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(8,18,28,.9);
+      cursor: zoom-out;
+    }
+    .lightbox-modal.ouverte { display: flex; }
+    .lightbox-modal img {
+      max-width: 100%;
+      max-height: calc(100vh - 70px);
+      border-radius: 8px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.45);
+    }
+    .lightbox-modal .fermer-info {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      margin: 0;
+      transform: translateX(-50%);
+      color: var(--blanc);
+      font-size: .9rem;
+      opacity: .8;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 620px) {
+      .logo-titre { flex-direction: column; gap: 16px; }
+      .hero { padding-bottom: 50px; }
+      nav { gap: 2px; padding: 8px; }
+      nav a { min-height: 38px; padding: 7px 10px; font-size: .85rem; }
+      main { width: min(100% - 28px, var(--largeur)); }
+      .vague, .vague-bas { height: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="logo-titre">
+      <img src="images/logo.png" alt="Logo de l'École Internationale de Carthage">
+      <div>
+        <h1>Classe à Enjeux Maritimes</h1>
+        <h2 dir="rtl" lang="ar">الفصل الدراسي للقضايا البحرية</h2>
+        <p>École Internationale de Carthage</p>
+      </div>
+    </div>
+  </header>
+
+  <svg class="vague" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40 C240,80 480,0 720,30 C960,60 1200,20 1440,50 L1440,70 L0,70 Z" fill="#ffffff"></path>
+  </svg>
+
+  <div class="logos" aria-label="Établissement">
+    
+  </div>
+
+  <nav aria-label="Navigation principale">
+    <a href="index.html" class="active" aria-current="page">Accueil</a>
+    <a href="projet.html">Le projet</a>
+    <a href="calendrier.html">Calendrier</a>
+    <a href="activites.html">Activités</a>
+    <a href="sorties.html">Sorties en mer</a>
+    <a href="productions.html">Productions des élèves</a>
+    <a href="actualites.html">Actualités</a>
+    <a href="ressources.html">Ressources</a>
+  </nav>
+
+  <main>
+    <section id="projet">
+      <h2>Notre projet</h2>
+      <div class="intro">
+       99999999
+      </div>
+    </section>
+  </main>
+
+  <svg class="vague-bas" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,30 C240,-10 480,50 720,25 C960,0 1200,45 1440,20 L1440,60 L0,60 Z" fill="#233447"></path>
+  </svg>
+  <footer>
+    <p>Classe à Enjeux Maritimes</p>
+    <p>Année scolaire 2026–2027</p>
+  </footer>
+
+  <script>
+    // Créer la fenêtre modale (une seule pour toute la page)
+    const modal = document.createElement("div");
+    modal.className = "lightbox-modal";
+    modal.innerHTML = "<img src='' alt='Photo en grand'><p class='fermer-info'>Cliquez n'importe où pour fermer</p>";
+    document.body.appendChild(modal);
+
+    const imgModal = modal.querySelector("img");
+
+    // Ouvrir la modale quand on clique sur une photo
+    document.querySelectorAll("a.lightbox").forEach(function (lien) {
+      lien.addEventListener("click", function (e) {
+        e.preventDefault();
+        imgModal.src = lien.getAttribute("href");
+        modal.classList.add("ouverte");
+      });
+    });
+
+    // Fermer en cliquant n'importe où sur la fenêtre
+    modal.addEventListener("click", function () {
+      modal.classList.remove("ouverte");
+    });
+
+    // Fermer avec la touche Échap
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") modal.classList.remove("ouverte");
+    });
+  </script>
+</body>
+</html>
