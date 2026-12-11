@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rencontre avec M. Benjamin Girard</title>
+  <style>
+    :root {
+      --abysse: #072b3f;
+      --lagon: #0f7c8c;
+      --ecume: #eef7f8;
+      --corail: #e8735a;
+      --texte: #1d2b33;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--ecume);
+      color: var(--texte);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(180deg, var(--lagon), var(--abysse));
+      color: white;
+      text-align: center;
+      padding: 4rem 1rem 5rem;
+    }
+
+    header p {
+      font-family: system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .8rem;
+      opacity: .85;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      line-height: 1.15;
+      max-width: 18ch;
+      margin: .75rem auto 0;
+    }
+
+    main {
+      max-width: 760px;
+      margin: -2.5rem auto 2rem;
+      background: white;
+      padding: clamp(1.25rem, 5vw, 3rem);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(7, 43, 63, .12);
+      width: calc(100% - 2rem);
+    }
+
+    h2 {
+      color: var(--lagon);
+      font-size: 1.4rem;
+      margin: 2.25rem 0 .75rem;
+      padding-bottom: .3rem;
+      border-bottom: 2px solid var(--ecume);
+    }
+
+    p + p { margin-top: 1rem; }
+
+    .intro { font-size: 1.15rem; }
+
+    .cartes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .carte {
+      background: var(--ecume);
+      border-top: 4px solid var(--lagon);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+
+    .carte h3 { font-size: 1.05rem; margin-bottom: .4rem; }
+
+    .encadre {
+      margin-top: 2.5rem;
+      border-left: 5px solid var(--corail);
+      background: #fdf1ee;
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .lien {
+      font-family: ui-monospace, monospace;
+      background: white;
+      padding: .1rem .4rem;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      text-align: center;
+      font-style: italic;
+      padding: 0 1rem 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p>Mission DiveSea - Visio du 28 septembre</p>
+    <h1>Rencontre avec M. Benjamin Girard</h1>
+  </header>
+
+  <main>
+    <article>
+      <p class="intro">Le 28 septembre, nous avons rencontré, par visioconférence, M. Benjamin GIRARD, chercheur au Muséum d’Histoire Naturelle de Paris (MHNP) et chef de projet de la mission DiveSea.</p>
+      <p>Grâce à lui, nous avons appris la méthode scientifique de collecte, d’identification et de conservation d’espèces animales, végétales, etc.</p>
+
+      <section>
+        <h2>La préparation et la collecte</h2>
+        <p>Tout d’abord, des chercheurs émettent le besoin de se renseigner sur la faune et la flore d’un endroit précis. Ensuite, une collaboration internationale ou locale s’ensuit entre différentes équipes. Une d’entre elles est déployée sur le terrain, tandis que les autres sont au laboratoire, en attendant la fin de la mission de collecte.</p>
+        <p>Les scientifiques chargés de la collecte peuvent employer plusieurs méthodes : le brossage, la drague pour les espèces cachées dans une vase molle ou la benne pour une vase plus solide, ainsi que la pêche à pied.</p>
+      </section>
+
+      <section>
+        <h2>En plongée</h2>
+        <p>Pour les espèces marines situées à moins de 90 m de profondeur, des plongeurs se chargent de récupérer des spécimens. Pour plonger aussi profond, il faut un équipement spécial, qui se décline en deux catégories.</p>
+        <div class="cartes">
+          <div class="carte">
+            <h3>Les circuits ouverts</h3>
+            <p>Les circuits ouverts, qui font que le plongeur doit expirer le CO2, effraient les poissons les plus sensibles.</p>
+          </div>
+          <div class="carte">
+            <h3>Les recycleurs</h3>
+            <p>Les systèmes de plongée équipés de recycleurs transforment le dioxygène naturellement expiré en un mélange gazeux que l’on peut respirer encore une fois.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Au laboratoire</h2>
+        <p>Après la collecte, ces échantillons sont envoyés au laboratoire pour être identifiés. On les tamise (tri par taille), puis on les trie par groupe d’organismes.</p>
+        <p>Ce n’est qu’ensuite qu’ils sont conditionnés : formolés pour les nettoyer, ils sont ensuite stockés dans des bidons d’alcool pour être envoyés à un Muséum, bien que cette opération détruise leur génome (séquence d’ADN) et affadisse leurs couleurs.</p>
+      </section>
+
+      <aside class="encadre">
+	      <p>Tapez <a href="https://meulali.github.io/classe-enjeux-maritimes/">meuali.github.io</a> dans votre barre de recherche pour découvrir d’autres rencontres et évènements en rapport avec notre classe !</p>
+      </aside>
+
+      <img src="mvsm.webp" width="100px" style="display: block; margin: 0 auto;">
+    </article>
+  </main>
+
+  <footer>Article rédigé par Adam ELLOUZE.</footer>
+</body>
+</html>
